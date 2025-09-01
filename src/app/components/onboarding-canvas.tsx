@@ -28,7 +28,7 @@ export default function OnboardingCanvas() {
         ...prev,
         { id: node.id.toString(), text: node.text, type: node.type ?? undefined }
       ]);
-    } catch (err) {
+    } catch {
       // Optionally handle error (show toast, etc.)
     }
     setInput("");
@@ -38,7 +38,7 @@ export default function OnboardingCanvas() {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] w-full">
       <h1 className="text-4xl font-bold mb-2 text-center">Start Your Map</h1>
-      <h2 className="text-xl text-gray-400 mb-6 text-center">Begin with something you're good at.</h2>
+  <h2 className="text-xl text-gray-400 mb-6 text-center">Begin with something you&apos;re good at.</h2>
       <form onSubmit={handleSubmit} className="w-full max-w-md flex flex-col items-center gap-4">
         <input
           ref={inputRef}
