@@ -13,7 +13,7 @@ import { users } from "@/server/db/schema"
 import { eq } from "drizzle-orm"
 import bcrypt from "bcryptjs"
 
-export const authOptions = {
+const authOptions = {
   adapter: DrizzleAdapter(drizzle(sql)),
   providers: [
     GoogleProvider({
@@ -59,5 +59,5 @@ export const authOptions = {
   },
 }
 
-const handler = NextAuth(authOptions)
-export { handler as GET, handler as POST }
+const handler = NextAuth(authOptions);
+export { handler as GET, handler as POST };
