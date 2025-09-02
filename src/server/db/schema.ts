@@ -1,3 +1,16 @@
+export const users = pgTable(
+  "users",
+  {
+    id: serial("id").primaryKey(),
+    email: text("email").notNull(),
+    passwordHash: text("password_hash").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("User_email_idx").on(table.email),
+  ]
+);
 import { pgTable, serial, text, timestamp, index } from "drizzle-orm/pg-core"
 
 export const posts = pgTable(

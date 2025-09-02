@@ -1,6 +1,7 @@
 import { j } from "./jstack"
 import { postRouter } from "./routers/post-router"
 import { nodeRouter } from "./routers/node-router"
+import { userRouter } from "./routers/user-router"
 
 /**
  * This is your base API.
@@ -21,6 +22,7 @@ const api = j
 const appRouter = j.mergeRouters(api, {
   post: postRouter,
   node: nodeRouter,
+  user: userRouter,
 })
 
 export type AppRouter = typeof appRouter
