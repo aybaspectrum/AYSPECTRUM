@@ -1,20 +1,26 @@
-## AYSPECTRUM — Final BoilerPlate (branch: cleanup/remove-auth)
+# AYSPECTRUM — Final Boilerplate
 
-This repository is prepared as a minimal, production-ready Next.js + JStack boilerplate tailored for future Spectrum projects.
+Minimal Next.js + JStack starter tuned for local development and future feature work.
 
-What's included:
-- Next.js (App Router) with TypeScript
-- Server-side plumbing under `src/server` (JStack routers)
-- Drizzle ORM schema and migration scripts in `drizzle/`
-- App shell and core UI components in `src/app/components/`
+Quick start (pnpm)
+1. Ensure pnpm is available (recommended via Corepack):
+	- corepack enable
+	- corepack prepare pnpm@10.15.1 --activate
+2. Install:
+	- pnpm install
+3. Run dev server:
+	- pnpm run dev
+4. Build:
+	- pnpm run build
+5. Start production server:
+	- pnpm run start
 
-Notes:
-- Authentication was intentionally removed for a minimal public tool experience (no NextAuth in this branch).
-- Bundle analysis artifacts were removed; if you need bundle analysis in future, re-enable `@next/bundle-analyzer` and the `analyze` script.
+Notes
+- This repo is intentionally minimal: auth, debug endpoints and analyzer artifacts were removed.
+- `packageManager` is set to `pnpm@10.15.1` — use pnpm for all package tasks.
+- Backend logic lives under `src/server/` following JStack conventions; frontend under `src/app/`.
 
-Usage:
-- Development: `pnpm dev`
-- Build: `pnpm build`
-- Start: `pnpm start`
-
-This branch is intended to be a stable starting point for new Spectrum projects. Update project-specific docs and environment variables as needed.
+Contributing
+- Create feature branches off `dev`.
+- Keep commits small and focused.
+- Run `pnpm run build` before opening PRs.
