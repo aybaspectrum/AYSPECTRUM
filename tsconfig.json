@@ -31,5 +31,5 @@
     ".next/types/**/*.ts",
     "**/*.d.ts"
   ],
-  "exclude": ["node_modules", "src/stories", "vitest.config.ts", ".eslintrc.json", "*.config.ts"]
+  "exclude": ["node_modules"]
 }
