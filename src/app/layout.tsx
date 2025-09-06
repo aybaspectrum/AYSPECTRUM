@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 
-import { Providers } from "./components/providers"
 import { AppShell } from "./components/app-shell"
 
 import "./globals.css"
@@ -21,9 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased bg-zinc-950 text-white min-h-screen flex flex-col">
-        <Providers>
-          <AppShell>{children}</AppShell>
-        </Providers>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   )
