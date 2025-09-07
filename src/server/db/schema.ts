@@ -1,3 +1,5 @@
+import { pgTable, serial, text, timestamp, index } from "drizzle-orm/pg-core"
+
 export const users = pgTable(
   "users",
   {
@@ -11,7 +13,6 @@ export const users = pgTable(
     index("User_email_idx").on(table.email),
   ]
 );
-import { pgTable, serial, text, timestamp, index } from "drizzle-orm/pg-core"
 
 export const posts = pgTable(
   "posts",
