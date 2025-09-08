@@ -46,3 +46,6 @@ next-env.d.ts
 storybook-static
 
 .vercel
+
+.venv
+
