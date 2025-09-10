@@ -24,8 +24,8 @@
 - Use `publicProcedure` for unauthenticated endpoints; add custom procedures as needed.
 
 ## Developer Workflows
-- **Start Dev Server:** `npm run dev` (Next.js)
-- **Build:** `npm run build`
+- **Start Dev Server:** `pnpm run dev` (Next.js)
+- **Build:** `pnpm run build`
 - **Deploy:** Likely via Vercel or Cloudflare Workers (see `wrangler.jsonc`)
 - **Database:** Managed via Drizzle ORM (see `drizzle.config.ts`)
 

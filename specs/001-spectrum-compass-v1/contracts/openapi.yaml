@@ -1,0 +1,146 @@
+openapi: 3.0.3
+info:
+  title: Spectrum Compass v1 API (contracts)
+  version: 1.0.0
+
+paths:
+  /node:
+    post:
+      summary: Create a node
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                type:
+                  type: string
+                sessionId:
+                  type: string
+      responses:
+        '201':
+          description: Node created
+
+  /insight/synthesize:
+    post:
+      summary: Synthesize an insight from nodes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nodes:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      text:
+                        type: string
+      responses:
+        '200':
+          description: Insight statement
+
+  /resources/explore:
+    post:
+      summary: Fetch curated resources for a theme
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                themeText:
+                  type: string
+      responses:
+        '200':
+          description: Resource list (max 10)
+
+  /path:
+    post:
+      summary: Create a path step
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nodeId:
+                  type: string
+                stepText:
+                  type: string
+      responses:
+        '201':
+          description: Path created
+
+  /path/{pathId}/complete:
+    post:
+      summary: Mark path complete and optionally save journal
+      parameters:
+        - in: path
+          name: pathId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                journal:
+                  type: object
+                  properties:
+                    summary:
+                      type: string
+                    takeaway:
+                      type: string
+      responses:
+        '200':
+          description: Path completed
+
+  /journal:
+    post:
+      summary: Create encrypted journal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pathId:
+                  type: string
+                summaryEncrypted:
+                  type: string
+                takeawayEncrypted:
+                  type: string
+      responses:
+        '201':
+          description: Journal created (encrypted)
+
+  /analytics:
+    post:
+      summary: Track analytics event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                event:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '202':
+          description: Event accepted

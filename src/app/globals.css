@@ -1,13 +1,5 @@
-@import "tailwindcss";
-
-:root {
-	--font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-	--color-bg: #09090b;
-	--color-fg: #fff;
-	--color-accent: #6366f1;
-	--color-border: #27272a;
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Frontend reset: all previous custom styles removed intentionally. */

@@ -1,14 +1,14 @@
-import { pgTable, serial, text, timestamp, index } from "drizzle-orm/pg-core"
+import { pgTable, uuid, text, timestamp, index } from "drizzle-orm/pg-core"
 
 export const nodes = pgTable(
   "nodes",
   {
-    id: serial("id").primaryKey(),
-    text: text("text").notNull(),
-    type: text("type"), // skill, curiosity, value, passion, etc.
+    id: uuid().defaultRandom().primaryKey().notNull(),
+    text: text().notNull(),
+    type: text().notNull(), // Made not null to match database
     sessionId: text("session_id"),
     userId: text("user_id"),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
+    createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
   },
   (table) => [
     index("Node_session_idx").on(table.sessionId),
