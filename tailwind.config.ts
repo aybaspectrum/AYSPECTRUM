@@ -11,7 +11,18 @@ const config = {
     // dynamic neon / gradient helpers
     'border-border',
     'bg-gradient-radial',
-    'from-cyan-400','via-purple-500','to-pink-500'
+    'from-cyan-400','via-purple-500','to-pink-500',
+    // Aceternity UI safelist
+    'animate-shimmer',
+    'animate-move',
+    'animate-spotlight',
+    'animate-aurora',
+    'bg-shimmer',
+    'backdrop-blur-sm',
+    'backdrop-blur-md',
+    'backdrop-blur-lg',
+    'scale-103',
+    'scale-105'
   ],
   theme: {
     container: {
@@ -93,23 +104,114 @@ const config = {
         "holo": {
           '0%': { filter: 'hue-rotate(0deg)' },
           '100%': { filter: 'hue-rotate(360deg)' }
+        },
+        // Aceternity UI animations
+        "shimmer": {
+          from: {
+            "backgroundPosition": "0 0"
+          },
+          to: {
+            "backgroundPosition": "-200% 0"
+          }
+        },
+        "move": {
+          "0%": { transform: "translateX(-200px)" },
+          "100%": { transform: "translateX(200px)" }
+        },
+        "moveHorizontal": {
+          "0%": { transform: "translateX(-50%) translateY(-10px)" },
+          "100%": { transform: "translateX(50%) translateY(10px)" }
+        },
+        "moveInCircle": {
+          "0%": { transform: "rotate(0deg)" },
+          "50%": { transform: "rotate(180deg)" },
+          "100%": { transform: "rotate(360deg)" }
+        },
+        "moveVertical": {
+          "0%": { transform: "translateY(-50%)" },
+          "50%": { transform: "translateY(50%)" },
+          "100%": { transform: "translateY(-50%)" }
+        },
+        "scroll": {
+          to: {
+            transform: "translate(calc(-50% - 0.5rem))"
+          }
+        },
+        "spotlight": {
+          "0%": {
+            opacity: "0",
+            transform: "translate(-72%, -62%) scale(0.5)"
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translate(-50%,-40%) scale(1)"
+          }
+        },
+        "meteor": {
+          "0%": { transform: "rotate(215deg) translateX(0)", opacity: "1" },
+          "70%": { opacity: "1" },
+          "100%": {
+            transform: "rotate(215deg) translateX(-500px)",
+            opacity: "0"
+          }
+        },
+        "aurora": {
+          from: {
+            backgroundPosition: "50% 50%, 50% 50%"
+          },
+          to: {
+            backgroundPosition: "350% 50%, 350% 50%"
+          }
         }
       },
       animation: {
         'grid-move': 'grid-move 18s linear infinite',
         'pulse-soft': 'pulse-soft 4s ease-in-out infinite',
         'scan-vertical': 'scan 3s linear infinite',
-        'holo-spin': 'holo 12s linear infinite'
+        'holo-spin': 'holo 12s linear infinite',
+        // Aceternity UI animations
+        "shimmer": "shimmer 2s linear infinite",
+        "move": "move 5s linear infinite",
+        "moveHorizontal": "moveHorizontal 40s ease infinite",
+        "moveInCircle": "moveInCircle 20s reverse infinite",
+        "moveVertical": "moveVertical 30s ease infinite",
+        "scroll": "scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
+        "spotlight": "spotlight 2s ease .75s 1 forwards",
+        "meteor-effect": "meteor 5s linear infinite",
+        "aurora": "aurora 60s linear infinite"
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(circle at center, hsl(var(--spectrum-cyan) / .25), transparent 70%)',
-        'gradient-conic': 'conic-gradient(from 0deg, hsl(var(--spectrum-cyan)), hsl(var(--spectrum-purple)), hsl(var(--spectrum-pink)), hsl(var(--spectrum-cyan)))'
+        'gradient-conic': 'conic-gradient(from 0deg, hsl(var(--spectrum-cyan)), hsl(var(--spectrum-purple)), hsl(var(--spectrum-pink)), hsl(var(--spectrum-cyan)))',
+        // Aceternity UI gradients
+        "shimmer": "linear-gradient(110deg, transparent 40%, rgba(255,255,255,0.5) 50%, transparent 60%)",
+        "aurora": "repeating-linear-gradient(100deg, var(--blue-500) 0%, var(--blue-700) 7%, var(--transparent) 10%, var(--transparent) 12%, var(--blue-500) 16%)"
       },
       transitionTimingFunction: {
         'expo': 'cubic-bezier(.16,1,.3,1)'
       },
       perspective: {
         '1000': '1000px'
+      },
+      // Aceternity UI specific utilities
+      backdropFilter: {
+        'blur-xs': 'blur(2px)',
+        'blur-sm': 'blur(4px)',
+        'blur-base': 'blur(8px)',
+        'blur-md': 'blur(12px)',
+        'blur-lg': 'blur(16px)',
+        'blur-xl': 'blur(24px)',
+        'blur-2xl': 'blur(40px)',
+        'blur-3xl': 'blur(64px)'
+      },
+      scale: {
+        '103': '1.03',
+        '105': '1.05'
+      },
+      transitionProperty: {
+        'width': 'width',
+        'height': 'height',
+        'spacing': 'margin, padding'
       }
     },
   },
