@@ -1,0 +1,118 @@
+openapi: 3.1.0
+info:
+  title: ThinkOS Onboarding API (Spec 002 Draft)
+  version: 0.1.0-draft
+  description: >-
+    Endpoints for ephemeral onboarding session flow. Contains TBD markers where
+    clarification required.
+servers:
+  - url: https://api.example.com [NEEDS CLARIFICATION: actual base]
+paths:
+  /onboarding/session.start:
+    post:
+      summary: Start a new onboarding session
+      responses:
+        '200':
+          description: Session created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sessionId:
+                    type: string
+                  expiresInSeconds:
+                    type: integer
+                required: [sessionId]
+  /onboarding/input.submit:
+    post:
+      summary: Submit a stage input and receive micro-insight
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionId: { type: string }
+                stageKey: { type: string, enum: [intent, friction, desired_change, leverage, commitment] }
+                text: { type: string }
+              required: [sessionId, stageKey, text]
+      responses:
+        '200':
+          description: Input accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  microInsight: { type: string }
+                  method: { type: string, enum: [heuristic, ai, hybrid] }
+                  latencyMs: { type: integer }
+                required: [microInsight]
+  /onboarding/synthesis.generate:
+    post:
+      summary: Generate synthesis for a session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionId: { type: string }
+              required: [sessionId]
+      responses:
+        '200':
+          description: Synthesis generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  theme: { type: string }
+                  tensions: { type: array, items: { type: string } }
+                  leveragePoint: { type: string }
+                  suggestedFirstPath: { type: string }
+                  reflectionFrame: { type: string }
+                required: [theme]
+  /onboarding/session.discard:
+    post:
+      summary: Discard the session and purge data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionId: { type: string }
+              required: [sessionId]
+      responses:
+        '200':
+          description: Session discarded
+  /onboarding/handoff:
+    get:
+      summary: Retrieve handoff object
+      parameters:
+        - in: query
+          name: sessionId
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Handoff found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  theme: { type: string }
+                  tensions: { type: array, items: { type: string } }
+                  leveragePoint: { type: string }
+                  suggestedFirstPath: { type: string }
+                  acceptedAt: { type: string, format: date-time }
+        '404':
+          description: Not found or not accepted
+components:
+  schemas: {}
