@@ -7,11 +7,21 @@ export const metadata: Metadata = {
   description: "Request a tailored proposal for a SpectrumV productized service.",
 };
 
-export default function RequestProposalPage({ searchParams }: { searchParams?: { product?: string } }) {
+type PageProps = {
+  searchParams?: Promise<{ product?: string } | Record<string, unknown>>;
+};
+
+export default async function RequestProposalPage({ searchParams }: PageProps) {
+  const sp = (await searchParams) as { product?: string } | undefined;
   return (
     <section className="space-y-6 container mx-auto px-4">
-  <BrandSectionHeader eyebrow="SpectrumV" title="Request Proposal" subtitle="Tell us what you need. We'll respond with a tailored proposal." brand="spectrumv" />
-      <RequestProposalForm defaultProduct={searchParams?.product} />
+      <BrandSectionHeader
+        eyebrow="SpectrumV"
+        title="Request Proposal"
+        subtitle="Tell us what you need. We'll respond with a tailored proposal."
+        brand="spectrumv"
+      />
+      <RequestProposalForm defaultProduct={sp?.product} />
     </section>
   );
 }
