@@ -7,6 +7,7 @@ import { resourcesRouter } from "./routers/resources-router"
 import { pathRouter } from "./routers/path-router"
 import { journalRouter } from "./routers/journal-router"
 import { analyticsRouter } from "./routers/analytics-router"
+import { spectrumvRouter } from "./routers/spectrumv-router"
 
 /**
  * This is your base API.
@@ -33,6 +34,7 @@ const appRouter = j.mergeRouters(api, {
   path: pathRouter,
   journal: journalRouter,
   analytics: analyticsRouter,
+  spectrumv: spectrumvRouter,
 })
 
 export type AppRouter = typeof appRouter

@@ -20,6 +20,12 @@ Notes
 - `packageManager` is set to `pnpm@10.15.1` — use pnpm for all package tasks.
 - Backend logic lives under `src/server/` following JStack conventions; frontend under `src/app/`.
 
+Documentation
+- SpectrumX docs live under `/spectrumx`.
+- Two key sections are available in the UI header and sidebar:
+	- AI Complexity (Whitepaper): `/spectrumx/whitepaper`
+	- AI Fluency (4D Framework): `/spectrumx/fluency`
+
 Contributing
 - Create feature branches off `dev`.
 - Keep commits small and focused.
