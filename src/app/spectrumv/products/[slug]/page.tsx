@@ -3,14 +3,15 @@ import BrandSectionHeader from "@/components/ui/brand-section-header";
 import { spectrumVProducts } from "@/data/spectrumv/products";
 import Link from "next/link";
 
-type Params = { params: { slug: string } };
+type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return spectrumVProducts.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const product = spectrumVProducts.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = spectrumVProducts.find((pdt) => pdt.slug === slug);
   const title = product ? `${product.title} | SpectrumV` : "Product | SpectrumV";
   const description = product?.summary ?? "Productized service";
   return {
@@ -20,13 +21,14 @@ export function generateMetadata({ params }: Params): Metadata {
       title,
       description,
       type: "article",
-      images: [{ url: `/spectrumv/products/${params.slug}/opengraph-image`, width: 1200, height: 630, alt: title }],
+      images: [{ url: `/spectrumv/products/${slug}/opengraph-image`, width: 1200, height: 630, alt: title }],
     },
   } satisfies Metadata;
 }
 
-export default function SpectrumVProductPage({ params }: Params) {
-  const product = spectrumVProducts.find((p) => p.slug === params.slug);
+export default async function SpectrumVProductPage({ params }: PageProps) {
+  const { slug } = await params;
+  const product = spectrumVProducts.find((pr) => pr.slug === slug);
   if (!product) {
     return (
       <section className="container mx-auto px-4 py-8">
