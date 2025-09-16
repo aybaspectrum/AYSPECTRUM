@@ -1,17 +1,18 @@
 {
   "site": {
-    "brand": "",
+    "brand": "AYM",
     "tagline": "PRODUCT  x  STRATEGY  x  OUTCOMES",
     "title": "Ahmad Yousuf",
     "description": "PM AY AI",
-    "footerYear": 2025
+    "footerYear": 2026
   },
   "hero": {
-    "eyebrow": "AHMAD YOUSUF - PORTFOLIO",
+    "eyebrow": "AHMAD YOUSUF",
     "phrases": [
       "VIBE CODING",
       "ARTFICIAL INFERENCE*",
-      "COMPLEXITY"
+      "COMPLEXITY",
+      "Sense-making*"
     ],
     "avatar": "/logo1.png",
     "subline": "PRODUCT MANAGEMENT",
@@ -39,8 +40,16 @@
   },
   "stats": [
     {
-      "label": "Label",
-      "percent": 100
+      "label": "HUMAN INTELLIGENCE",
+      "percent": 80
+    },
+    {
+      "label": "ARTFICIAL INFERENCE",
+      "percent": 5
+    },
+    {
+      "label": "AUTOMATION",
+      "percent": 10
     }
   ],
   "education": [
@@ -84,7 +93,8 @@
     }
   ],
   "social": {
-    "linkedin": "https://linkedin.com/in/ayousuf"
+    "linkedin": "https://linkedin.com/in/ayousuf",
+    "github": "https://github.com/aybaspectrum"
   },
   "embed": {
     "enabled": true,
@@ -158,7 +168,8 @@
     }
   ],
   "contact": {
-    "email": "aymspectrum@outlook.com",
-    "description": "Interested in outcomes-focused product roles and collaborations."
+    "email": "ay@spectrumv.io",
+    "description": "Creating Shared Value with minimum Output and Maximum Impact",
+    "calendly": "https://calendly.com/ay-analyse/discoverspectrum"
   }
 }

@@ -30,6 +30,13 @@ export default function AdminPortfolioPage() {
   const [compressedMode, setCompressedMode] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [tempToken, setTempToken] = useState<string>("");
+  const [rightRailScale, setRightRailScale] = useState<number>(() => {
+    if (typeof window !== 'undefined') {
+      const v = Number(localStorage.getItem('rightRail.scale') || '1');
+      return Number.isFinite(v) && v >= 0.5 && v <= 2 ? v : 1;
+    }
+    return 1;
+  });
   // Collapsible sections: start collapsed by default
   const SECTION_IDS = [
     "contact",
@@ -52,6 +59,10 @@ export default function AdminPortfolioPage() {
   useEffect(() => {
     const t = localStorage.getItem("adminToken") || "";
     setToken(t);
+  const rs = localStorage.getItem('rightRail.scale');
+  if (rs) {
+    const n = Number(rs); if (Number.isFinite(n) && n >= 0.5 && n <= 2) setRightRailScale(n);
+  }
   const cm = localStorage.getItem("portfolioCompressedMode");
   if (cm) setCompressedMode(cm === "1");
   // load collapsed sections
@@ -67,6 +78,14 @@ export default function AdminPortfolioPage() {
   useEffect(() => {
     if (token) localStorage.setItem("adminToken", token);
   }, [token]);
+  useEffect(() => {
+    const handler = (e: any) => {
+      const val = e?.detail?.value;
+      if (Number.isFinite(val)) setRightRailScale(val);
+    };
+    window.addEventListener('rightRail:scale', handler);
+    return () => window.removeEventListener('rightRail:scale', handler);
+  }, []);
   useEffect(() => {
     // Keep modal input in sync with current token
     setTempToken(token || "");
@@ -310,14 +329,16 @@ export default function AdminPortfolioPage() {
 
   return (
     <>
-  <div className={"mx-auto max-w-6xl px-3 pr-[calc(0.5cm+40px)] py-6 text-[13px] " + (compressedMode ? "compressed-admin" : "") }>
+  <div className={"mx-auto max-w-6xl px-3 pr-[calc(0.5cm+28px)] py-6 text-[13px] " + (compressedMode ? "compressed-admin" : "") }>
+  {/* (Toolbar controls migrated to Instafolio global header) */}
+
+      {/* Slim vertical rail placed closer to scrollbar */}
       <ScrollSpyRail
-        className="right-[2px]"
-        extrasTop={[
-          { id: "settings", label: "Set Token", icon: <Settings />, popover: tokenPopover },
-          { id: "save", label: saving ? "Saving…" : "Save", icon: <Brain />, onClick: onSave },
-          { id: "density", label: compressedMode ? "Expanded" : "Compressed", icon: (compressedMode ? <Maximize2 /> : <Minimize2 />), onClick: () => setCompressedMode(v => { const nv=!v; localStorage.setItem("portfolioCompressedMode", nv?"1":"0"); return nv; }) },
-        ]}
+        className="right-2"
+        compact
+        hideGroupLabels
+        sizeScale={rightRailScale}
+  anchorAligned
         groups={[
           {
             label: "Profile",

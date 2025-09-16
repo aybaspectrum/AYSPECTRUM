@@ -1,4 +1,5 @@
 import React from "react";
+import { ClientSettingsTrigger } from "@/components/instafolio/ClientSettingsTrigger";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { PortfolioData } from "@/types/portfolio";
@@ -29,6 +30,7 @@ export default async function InstaFolioPage() {
 
   return (
     <div className="space-y-10">
+      <ClientSettingsTrigger />
       <section>
         {hero?.eyebrow ? (
           <div className="text-[11px] uppercase tracking-wider text-sky-300/80">{hero.eyebrow}</div>
