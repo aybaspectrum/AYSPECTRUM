@@ -51,6 +51,13 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
                 Home
               </a>
               <a
+                href="/instafolio"
+                onClick={onClose}
+                className="px-3 py-2 text-sm text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/10 rounded-md transition-all duration-200"
+              >
+                Instafolio
+              </a>
+              <a
                 href="/onboarding"
                 onClick={onClose}
                 className="px-3 py-2 text-sm text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/10 rounded-md transition-all duration-200"

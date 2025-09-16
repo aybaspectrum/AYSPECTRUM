@@ -1,0 +1,164 @@
+{
+  "site": {
+    "brand": "",
+    "tagline": "PRODUCT  x  STRATEGY  x  OUTCOMES",
+    "title": "Ahmad Yousuf",
+    "description": "PM AY AI",
+    "footerYear": 2025
+  },
+  "hero": {
+    "eyebrow": "AHMAD YOUSUF - PORTFOLIO",
+    "phrases": [
+      "VIBE CODING",
+      "ARTFICIAL INFERENCE*",
+      "COMPLEXITY"
+    ],
+    "avatar": "/logo1.png",
+    "subline": "PRODUCT MANAGEMENT",
+    "typeScalePct": 50,
+    "sublineScalePct": 50,
+    "ctas": [
+      {
+        "label": "Explore My Work",
+        "href": "#projects",
+        "primary": true
+      },
+      {
+        "label": "Contact Me",
+        "href": "#contact",
+        "primary": false
+      }
+    ]
+  },
+  "about": {
+    "title": "Purpose, Discovery, and Outcomes",
+    "paragraphs": [
+      "With a decade of experience across six organizations and five industries, I focus on Agile Product Management, product discovery, and turning opportunities into strategic outcomes.",
+      "I care about creating shared value through intuitive, efficient solutions—empowering teams and driving continuous improvement."
+    ]
+  },
+  "stats": [
+    {
+      "label": "Label",
+      "percent": 100
+    }
+  ],
+  "education": [
+    {
+      "period": "2022 — Present",
+      "title": "Business Information Technology",
+      "institution": "Seneca College — Ontario Graduate Certificate",
+      "location": "Toronto, Canada",
+      "skills": [
+        "Business IT",
+        "Process Management"
+      ]
+    },
+    {
+      "period": "2012 — 2016",
+      "title": "BSc Business & Information Systems",
+      "institution": "University of Hertfordshire",
+      "location": "Hatfield, UK",
+      "skills": [
+        "Business Analysis",
+        "Systems Design",
+        "MIS"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "number": "01",
+      "title": "Agile Product Management",
+      "text": "Discovery to launch—Opportunity Trees, Lean Canvas, iterative delivery."
+    },
+    {
+      "number": "02",
+      "title": "Strategic Business Analysis",
+      "text": "Requirements engineering, process modelling, stakeholder alignment."
+    },
+    {
+      "number": "03",
+      "title": "Leadership & Team Empowerment",
+      "text": "Vision, empathy, coaching—strategies that create shared value."
+    }
+  ],
+  "social": {
+    "linkedin": "https://linkedin.com/in/ayousuf"
+  },
+  "embed": {
+    "enabled": true,
+    "url": "/api/portfolio/html",
+    "helperText": "If the embedded page doesn't load,",
+    "helperLinkLabel": "open it in a new tab",
+    "helperHref": "/api/portfolio/html",
+    "profileName": "Ahmad Yousuf",
+    "profileTitle": "Product Manager",
+    "profileAvatar": "/logo1.png"
+  },
+  "projects": [
+    {
+      "id": "povspectrum",
+      "title": "POVSPECTRUM",
+      "period": "2019 — Present",
+      "summary": "Founded a non‑profit startup supporting individuals with ASD and other taboo conditions—driving community engagement and social impact.",
+      "tags": [
+        "Social Impact",
+        "Non‑profit",
+        "Startup"
+      ],
+      "image": "/ay/povspectrum.svg",
+      "link": ""
+    },
+    {
+      "id": "microfest",
+      "title": "Project22 | MicroFest",
+      "period": "2018 — Present",
+      "summary": "A human development initiative creating real value via a decentralized shared business model—using a 3‑day music festival as a springboard.",
+      "tags": [
+        "Business Model Innovation",
+        "Decentralization",
+        "Brand Strategy"
+      ],
+      "image": "/ay/microfest.svg",
+      "link": ""
+    },
+    {
+      "id": "cypad-mis",
+      "title": "HCL/HCC | CYPAD MIS",
+      "period": "2015 — 2016",
+      "summary": "Managed implementation of an $800k bespoke MIS to manage meals and kitchens across 400+ schools in Hertfordshire County.",
+      "tags": [
+        "Project Management",
+        "Public Sector",
+        "MIS"
+      ],
+      "image": "/ay/cypad.svg",
+      "link": ""
+    }
+  ],
+  "experiences": [
+    {
+      "company": "Clustox",
+      "role": "Product Manager",
+      "period": "Jun 2023 — Present",
+      "bullets": [
+        "Orchestrated product workshops for startups—driving focused discovery and design.",
+        "Crafted user stories and sprint plans; optimized impact, effort, and cost estimation."
+      ]
+    },
+    {
+      "company": "Payactiv",
+      "role": "Product Manager",
+      "period": "Nov 2021 — May 2023",
+      "bullets": [
+        "Led lifecycle processes from market research to launch.",
+        "Managed competitive analysis, positioning, roadmap development, and planning."
+      ]
+    }
+  ],
+  "contact": {
+    "email": "aymspectrum@outlook.com",
+    "description": "Interested in outcomes-focused product roles and collaborations."
+  }
+}
