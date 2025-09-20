@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Eye, EyeOff, Settings, Brain, Maximize2, Minimize2, Home, Layers, Info, BarChart2, BookOpen, Wrench, Image as ImageIcon, Briefcase, Mail, Plus, Trash2, ChevronDown, ChevronRight } from "lucide-react";
 import { ScrollSpyRail } from "@/components/ui/scroll-spy-rail";
 import { IconButton } from "@/components/ui/icon-button";
+import { useCollapsedSections } from "@/app/instafolio/_components/useCollapsedSections";
 import type { PortfolioData, Project, Experience } from "@/types/portfolio";
 
 const emptyData: PortfolioData = {
@@ -37,24 +38,9 @@ export default function AdminPortfolioPage() {
     }
     return 1;
   });
-  // Collapsible sections: start collapsed by default
-  const SECTION_IDS = [
-    "contact",
-    "hero",
-    "stats",
-    "embed",
-    "about",
-    "experience",
-    "projects",
-    "skills",
-    "education",
-  ] as const;
-  const defaultCollapsed: Record<string, boolean> = useMemo(
-    () => Object.fromEntries(SECTION_IDS.map((id) => [id, true])) as Record<string, boolean>,
-    []
-  );
-  // Collapsed state per section (persisted)
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>(defaultCollapsed);
+
+  // Use the shared collapsed sections hook
+  const { isCollapsed, toggleCollapsed } = useCollapsedSections();
 
   useEffect(() => {
     const t = localStorage.getItem("adminToken") || "";
@@ -65,15 +51,6 @@ export default function AdminPortfolioPage() {
   }
   const cm = localStorage.getItem("portfolioCompressedMode");
   if (cm) setCompressedMode(cm === "1");
-  // load collapsed sections
-  try {
-    const saved = localStorage.getItem("portfolio.collapsed.sections");
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      // merge saved over defaults to preserve new ids defaulting to collapsed
-      setCollapsed({ ...defaultCollapsed, ...parsed });
-    }
-  } catch {}
   }, []);
   useEffect(() => {
     if (token) localStorage.setItem("adminToken", token);
@@ -108,16 +85,6 @@ export default function AdminPortfolioPage() {
       mounted = false;
     };
   }, []);
-
-  // Persist collapsed state whenever it changes
-  useEffect(() => {
-    try {
-      localStorage.setItem("portfolio.collapsed.sections", JSON.stringify(collapsed));
-    } catch {}
-  }, [collapsed]);
-
-  const isCollapsed = (id: string) => !!collapsed[id];
-  const toggleCollapsed = (id: string) => setCollapsed((c) => ({ ...c, [id]: !c[id] }));
 
   // Section style helpers: when collapsed, reduce padding and header bottom margin; keep text left and vertically centered
   const sectionClass = (id: string, accentClass: string) =>
