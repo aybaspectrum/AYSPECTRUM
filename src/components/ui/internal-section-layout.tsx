@@ -13,11 +13,13 @@ export interface InternalSectionLayoutProps {
   sidebarHeader?: React.ReactNode;
   offsetTop?: number; // default combined height if nested under main header
   showSettingsButton?: boolean;
+  headerControls?: React.ReactNode; // Custom controls to render in header
   children: React.ReactNode;
 }
 
-export function InternalSectionLayout({ title, basePath, navLinks, sidebarItems, sidebarHeader, offsetTop = 122, showSettingsButton = true, children }: InternalSectionLayoutProps) {
+export function InternalSectionLayout({ title, basePath, navLinks, sidebarItems, sidebarHeader, offsetTop = 122, showSettingsButton = true, headerControls, children }: InternalSectionLayoutProps) {
   const pathname = usePathname();
+
   return (
     <div className="min-h-screen bg-neutral-900 text-white">
       {/* Subheader under the main global header */}
@@ -25,7 +27,8 @@ export function InternalSectionLayout({ title, basePath, navLinks, sidebarItems,
         <div className="mx-auto flex max-w-7xl items-center justify-between px-3 py-0.5">
           <div className="flex items-center gap-2">
             <Link href={basePath} className="text-[11px] uppercase tracking-wider text-gray-300">{title}</Link>
-            {showSettingsButton && (
+            {/* Render custom header controls or fallback to sidebar settings */}
+            {headerControls || (showSettingsButton && (
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('sidebar:openSettings'))}
@@ -35,7 +38,7 @@ export function InternalSectionLayout({ title, basePath, navLinks, sidebarItems,
               >
                 <Wrench className="h-3.5 w-3.5" />
               </button>
-            )}
+            ))}
           </div>
           <nav className="flex items-center gap-2 text-[11px] text-gray-400">
             {navLinks.map(l => {
@@ -62,6 +65,7 @@ export function InternalSectionLayout({ title, basePath, navLinks, sidebarItems,
           controlSmall
           initialClickToOpenOnly
           offsetTop={offsetTop}
+          footerHeight={36}
           enableResize
           enableHide
           minExpandedWidth={130}

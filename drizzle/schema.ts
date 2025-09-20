@@ -81,3 +81,10 @@ export const journals = pgTable("journals", {
 	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
 	userId: text("user_id"),
 });
+
+export const portfolios = pgTable("portfolios", {
+	id: text().default("default").primaryKey().notNull(),
+	data: jsonb().notNull(),
+	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
+});

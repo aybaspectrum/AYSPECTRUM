@@ -1,7 +1,7 @@
 {
   "site": {
-    "brand": "AYM",
-    "tagline": "PRODUCT  x  STRATEGY  x  OUTCOMES",
+    "brand": "AY",
+    "tagline": "Creating Shared Value",
     "title": "Ahmad Yousuf",
     "description": "PM AY AI",
     "footerYear": 2026
@@ -27,7 +27,7 @@
       {
         "label": "Contact Me",
         "href": "#contact",
-        "primary": false
+        "primary": true
       }
     ]
   },
@@ -103,7 +103,7 @@
     "helperLinkLabel": "open it in a new tab",
     "helperHref": "/api/portfolio/html",
     "profileName": "Ahmad Yousuf",
-    "profileTitle": "Product Manager",
+    "profileTitle": "AI Product Design & Management",
     "profileAvatar": "/logo1.png"
   },
   "projects": [
@@ -169,7 +169,7 @@
   ],
   "contact": {
     "email": "ay@spectrumv.io",
-    "description": "Creating Shared Value with minimum Output and Maximum Impact",
+    "description": "Creating Shared Value",
     "calendly": "https://calendly.com/ay-analyse/discoverspectrum"
   }
 }

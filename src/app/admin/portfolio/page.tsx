@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Eye, EyeOff, Settings, Brain, Maximize2, Minimize2, Home, Layers, Info, BarChart2, BookOpen, Wrench, Image as ImageIcon, Briefcase, Mail, Plus, Trash2, ChevronDown, ChevronRight } from "lucide-react";
 import { ScrollSpyRail } from "@/components/ui/scroll-spy-rail";
 import { IconButton } from "@/components/ui/icon-button";
-import { useCollapsedSections } from "@/app/instafolio/_components/useCollapsedSections";
+import { useCollapsedSections } from "@/components/providers/CollapsedSectionsProvider";
 import type { PortfolioData, Project, Experience } from "@/types/portfolio";
 
 const emptyData: PortfolioData = {
@@ -135,7 +135,35 @@ export default function AdminPortfolioPage() {
         alert(`Save failed: ${res.status} ${err?.error || ""}`);
         return;
       }
-      alert("Saved!");
+      
+      // Force refresh of cached data by triggering a re-fetch
+      const refreshPromises = [];
+      
+      // Force refresh the main portfolio API
+      refreshPromises.push(
+        fetch("/api/portfolio", { 
+          cache: "no-store",
+          headers: { "Cache-Control": "no-cache" }
+        })
+      );
+      
+      // Force refresh the HTML API for VersionKAZ
+      refreshPromises.push(
+        fetch("/api/portfolio/html", { 
+          cache: "no-store",
+          headers: { "Cache-Control": "no-cache" }
+        })
+      );
+
+      // Wait for both refresh requests
+      await Promise.allSettled(refreshPromises);
+      
+      // Broadcast a custom event to notify other components to refresh
+      window.dispatchEvent(new CustomEvent('portfolio-updated', { 
+        detail: { timestamp: Date.now() } 
+      }));
+      
+      alert("Saved! Changes should now be visible in VersionKAZ and VersionN1.");
     } catch (e) {
       alert("Network error while saving.");
     } finally {
@@ -145,7 +173,7 @@ export default function AdminPortfolioPage() {
 
   // Build token popover content (used in right-side rail)
   const tokenPopover = (
-    <div className="w-[320px]">
+    <div className="w-[380px]">
       <div className="mb-2 flex items-center justify-between">
         <div className="text-xs font-semibold text-gray-200">Token Settings</div>
         {serverHasToken !== null && (
@@ -162,13 +190,23 @@ export default function AdminPortfolioPage() {
           </span>
         )}
       </div>
+      
+      {!serverHasToken && (
+        <div className="mb-3 rounded bg-yellow-900/20 border border-yellow-700/30 p-2">
+          <div className="text-[10px] text-yellow-300 font-medium mb-1">Production Setup Required</div>
+          <div className="text-[9px] text-yellow-200 leading-relaxed">
+            For production (Vercel), set <code className="bg-black/30 px-1 rounded">ADMIN_TOKEN</code> environment variable in your Vercel dashboard under Settings → Environment Variables.
+          </div>
+        </div>
+      )}
+      
       <label className="block text-[11px] text-gray-400">Admin token</label>
       <div className="relative mt-1">
         <input
           type={showToken ? "text" : "password"}
           value={tempToken}
           onChange={(e) => setTempToken(e.target.value)}
-          placeholder="Enter admin token"
+          placeholder={serverHasToken ? "Enter your admin token" : "No server token configured"}
           className="w-full pr-8 rounded-md bg-neutral-800 px-3 py-1.5 text-sm outline-none ring-1 ring-neutral-700 focus:ring-cyan-500"
         />
         <button
@@ -190,6 +228,12 @@ export default function AdminPortfolioPage() {
           Set Token
         </button>
       </div>
+      
+      {serverHasToken && (
+        <div className="mt-2 text-[9px] text-green-200 bg-green-900/20 border border-green-700/30 rounded p-2">
+          ✓ Server token is configured. Enter your token above to access admin features.
+        </div>
+      )}
     </div>
   );
 
@@ -297,7 +341,21 @@ export default function AdminPortfolioPage() {
   return (
     <>
   <div className={"mx-auto max-w-6xl px-3 pr-[calc(0.5cm+28px)] py-6 text-[13px] " + (compressedMode ? "compressed-admin" : "") }>
-  {/* (Toolbar controls migrated to Instafolio global header) */}
+  {/* Save Button - Fixed at top */}
+  <div className="sticky top-4 z-50 mb-6 flex justify-end">
+    <button
+      onClick={onSave}
+      disabled={saving}
+      className={
+        "rounded-md px-4 py-2 text-sm font-medium transition " +
+        (saving
+          ? "bg-gray-600 text-gray-400 cursor-not-allowed"
+          : "bg-cyan-600 text-white hover:bg-cyan-500 shadow-lg")
+      }
+    >
+      {saving ? "Saving..." : "💾 Save Portfolio"}
+    </button>
+  </div>
 
       {/* Slim vertical rail placed closer to scrollbar */}
       <ScrollSpyRail

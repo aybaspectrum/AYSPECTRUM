@@ -1,8 +1,23 @@
+"use client";
+import { useEffect, useState } from "react";
+
 export const dynamic = "force-dynamic";
 
 export default function VersionKAZPage() {
-	const embedUrl = "/api/portfolio/html";
+	const [refreshKey, setRefreshKey] = useState(0);
+	const embedUrl = `/api/portfolio/html?_t=${refreshKey}`;
 	const snippet = `<iframe src="${embedUrl}" style="width:100%;min-height:800px;border:0;" loading="lazy" title="InstaFolio"></iframe>`;
+	
+	// Listen for portfolio updates and refresh the iframe
+	useEffect(() => {
+		const handlePortfolioUpdate = () => {
+			setRefreshKey(Date.now());
+		};
+		
+		window.addEventListener('portfolio-updated', handlePortfolioUpdate);
+		return () => window.removeEventListener('portfolio-updated', handlePortfolioUpdate);
+	}, []);
+
 	return (
 		<div className="relative">
 			{/* Top-right hover info */}
@@ -23,9 +38,26 @@ export default function VersionKAZPage() {
 				</div>
 			</div>
 
+			{/* Manual refresh button */}
+			<div className="absolute right-20 top-0 z-10">
+				<button 
+					onClick={() => setRefreshKey(Date.now())}
+					className="rounded-md border border-neutral-800 bg-[#121212] px-3 py-1.5 text-xs text-gray-300 hover:bg-[#171717]"
+				>
+					Refresh
+				</button>
+			</div>
+
 			{/* Embedded view */}
 			<div className="h-[75vh] w-full overflow-hidden rounded border border-neutral-800 bg-black/50">
-				<iframe src={embedUrl} title="InstaFolio VersionKAZ" className="h-full w-full" style={{ border: 0 }} loading="lazy" />
+				<iframe 
+					key={refreshKey}
+					src={embedUrl} 
+					title="InstaFolio VersionKAZ" 
+					className="h-full w-full" 
+					style={{ border: 0 }} 
+					loading="lazy" 
+				/>
 			</div>
 		</div>
 	);

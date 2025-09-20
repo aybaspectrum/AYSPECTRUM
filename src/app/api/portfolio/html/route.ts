@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
-import fs from "node:fs/promises";
-import path from "node:path";
+import { getPortfolioData } from "@/lib/portfolio-db";
 
 export const dynamic = "force-dynamic";
-export const runtime = "nodejs"; // uses node:fs, so must be Node.js runtime
+export const runtime = "nodejs";
 
-const DATA_PATH = path.resolve(process.cwd(), "src/data/portfolio.json");
-
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const raw = await fs.readFile(DATA_PATH, "utf-8");
-    const data: any = JSON.parse(raw || "{}");
+    // Parse URL to get any cache-busting parameters
+    const url = new URL(request.url);
+    const timestamp = url.searchParams.get('_t') || Date.now().toString();
+    
+    const data: any = await getPortfolioData();
 
     // Extract data with safe defaults
     const site = data?.site || {};
@@ -680,7 +680,15 @@ export async function GET() {
 </body>
 </html>`;
 
-    return new NextResponse(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+    return new NextResponse(html, { 
+      status: 200, 
+      headers: { 
+        "Content-Type": "text/html; charset=utf-8", 
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0"
+      } 
+    });
   } catch (e) {
     return new NextResponse(
       "<!doctype html><html><body style=\"background:#0d0d0d;color:#e5e7eb;font-family:sans-serif\"><div style=\"padding:16px\"><strong>Failed to render.</strong></div></body></html>",

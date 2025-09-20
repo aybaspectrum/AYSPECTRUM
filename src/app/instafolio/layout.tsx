@@ -1,6 +1,7 @@
 import React from "react";
 import { InternalSectionLayout } from "@/components/ui/internal-section-layout";
 import { HeaderControls } from "./_components/HeaderControls";
+import { CollapsedSectionsProvider } from "@/components/providers/CollapsedSectionsProvider";
 import { Home, Play, Pencil, Layers, Monitor } from "lucide-react";
 
 export const metadata = {
@@ -10,29 +11,29 @@ export const metadata = {
 
 export default function InstaFolioLayout({ children }: { children: React.ReactNode }) {
   return (
-    <InternalSectionLayout
-      title="Instafolio"
-      basePath="/instafolio"
-      navLinks={[
-        { href: "/instafolio", label: "Instafolio" },
-        { href: "/qazi-wahid", label: "Demo" },
-        { href: "/instafolio/edit", label: "Create/Edit" },
-        { href: "/instafolio/version-n1", label: "VersionN1" },
-        { href: "/instafolio/version-kaz", label: "VersionKAZ" },
-      ]}
-      sidebarItems={[
-        { href: "/instafolio", label: "Instafolio", icon: <Home /> },
-        { href: "/qazi-wahid", label: "Demo", icon: <Play /> },
-        { href: "/instafolio/edit", label: "Create/Edit", icon: <Pencil /> },
-        { href: "/instafolio/version-n1", label: "VersionN1", icon: <Layers /> },
-        { href: "/instafolio/version-kaz", label: "VersionKAZ", icon: <Monitor /> },
-      ]}
-      sidebarHeader={undefined}
-    >
-      {/* Preserve existing header controls inside header via composition override */}
-      <div className="hidden">{/* placeholder - optional slot future */}</div>
-      {children}
-      <HeaderControls />
-    </InternalSectionLayout>
+    <CollapsedSectionsProvider>
+      <InternalSectionLayout
+        title="Instafolio"
+        basePath="/instafolio"
+        navLinks={[
+          { href: "/instafolio", label: "Instafolio" },
+          { href: "/qazi-wahid", label: "Demo" },
+          { href: "/instafolio/edit", label: "Create/Edit" },
+          { href: "/instafolio/version-n1", label: "VersionN1" },
+          { href: "/instafolio/version-kaz", label: "VersionKAZ" },
+        ]}
+        sidebarItems={[
+          { href: "/instafolio", label: "Instafolio", icon: <Home /> },
+          { href: "/qazi-wahid", label: "Demo", icon: <Play /> },
+          { href: "/instafolio/edit", label: "Create/Edit", icon: <Pencil /> },
+          { href: "/instafolio/version-n1", label: "VersionN1", icon: <Layers /> },
+          { href: "/instafolio/version-kaz", label: "VersionKAZ", icon: <Monitor /> },
+        ]}
+        sidebarHeader={undefined}
+        headerControls={<HeaderControls />}
+      >
+        {children}
+      </InternalSectionLayout>
+    </CollapsedSectionsProvider>
   );
 }

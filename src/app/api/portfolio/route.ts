@@ -1,24 +1,24 @@
 import { NextResponse } from "next/server";
-import fs from "node:fs/promises";
-import path from "node:path";
 import { z } from "zod";
 import type { PortfolioData } from "@/types/portfolio";
+import { getPortfolioData, savePortfolioData } from "@/lib/portfolio-db";
 
 export const dynamic = "force-dynamic";
 
-const DATA_PATH = path.resolve(process.cwd(), "src/data/portfolio.json");
-
 export async function GET() {
   try {
-    const raw = await fs.readFile(DATA_PATH, "utf-8");
-    return new NextResponse(raw, {
+    const data = await getPortfolioData();
+    return NextResponse.json(data, {
       status: 200,
-      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+      headers: { 
+        "Content-Type": "application/json", 
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0"
+      },
     });
   } catch (err: any) {
-    if (err?.code === "ENOENT") {
-      return NextResponse.json({ error: "portfolio.json not found" }, { status: 404 });
-    }
+    console.error("Portfolio GET error:", err);
     return NextResponse.json({ error: "Failed to read" }, { status: 500 });
   }
 }
@@ -91,9 +91,11 @@ export async function PUT(req: Request) {
     if (!parsed.success) {
       return NextResponse.json({ error: "Invalid payload", details: parsed.error.issues }, { status: 400 });
     }
-    await fs.writeFile(DATA_PATH, JSON.stringify(parsed.data, null, 2), "utf-8");
+    
+    await savePortfolioData(parsed.data);
     return NextResponse.json({ ok: true });
-  } catch (e) {
-    return NextResponse.json({ error: "Failed to save" }, { status: 500 });
+  } catch (e: any) {
+    console.error("Portfolio PUT error:", e);
+    return NextResponse.json({ error: "Failed to save", details: e.message }, { status: 500 });
   }
 }

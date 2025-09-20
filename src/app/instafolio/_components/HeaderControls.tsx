@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Wrench, Save, ChevronDown, ChevronUp } from "lucide-react";
 import { SettingsModal } from "./SettingsModal";
-import { useCollapsedSections } from "./useCollapsedSections";
+import { useCollapsedSections } from "@/components/providers/CollapsedSectionsProvider";
 
 // Reusable icon button
 function IconBtn({ title, onClick, children, variant = "default" }: { 
@@ -35,52 +35,11 @@ function IconBtn({ title, onClick, children, variant = "default" }: {
 export function HeaderControls() {
   const pathname = usePathname();
   const [showSettingsModal, setShowSettingsModal] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [data, setData] = useState<any>(null);
   
   const { toggleExpandCollapseAll, allExpanded } = useCollapsedSections();
 
   // Check if we're on the edit page
   const isEditPage = pathname?.includes('/edit') || pathname?.includes('/admin');
-
-  // Load portfolio data for save functionality (only if on edit page)
-  useEffect(() => {
-    if (!isEditPage) return;
-    
-    fetch("/api/portfolio", { cache: "no-store" })
-      .then(r => r.json())
-      .then(j => setData(j))
-      .catch(() => {});
-  }, [isEditPage]);
-
-  async function onSave() {
-    if (!data) return;
-    
-    const token = localStorage.getItem("adminToken") || "";
-    setSaving(true);
-    
-    try {
-      const res = await fetch("/api/portfolio", {
-        method: "PUT",
-        headers: { 
-          "Content-Type": "application/json", 
-          Authorization: `Bearer ${token}` 
-        },
-        body: JSON.stringify(data)
-      });
-      
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        alert(`Save failed: ${res.status} ${err?.error || ""}`);
-      } else {
-        alert("Saved!");
-      }
-    } catch {
-      alert("Network error while saving.");
-    } finally {
-      setSaving(false);
-    }
-  }
 
   return (
     <>
@@ -97,15 +56,6 @@ export function HeaderControls() {
         {/* Edit Page Only Controls */}
         {isEditPage && (
           <>
-            {/* Save Button */}
-            <IconBtn 
-              title={saving ? 'Saving…' : 'Save Portfolio'} 
-              onClick={onSave}
-              variant="success"
-            >
-              <Save className="h-3.5 w-3.5" />
-            </IconBtn>
-
             {/* Expand/Collapse All Button */}
             <IconBtn 
               title={allExpanded ? 'Collapse All Sections' : 'Expand All Sections'} 
