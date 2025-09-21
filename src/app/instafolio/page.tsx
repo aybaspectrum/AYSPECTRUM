@@ -1,5 +1,6 @@
 import React from "react";
 import { ClientSettingsTrigger } from "@/components/instafolio/ClientSettingsTrigger";
+import { InstafolioRouter } from "@/components/InstafolioRouter";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { PortfolioData } from "@/types/portfolio";
@@ -28,8 +29,19 @@ export default async function InstaFolioPage() {
   const contact = data?.contact || {};
   const social = data?.social || {};
 
-  return (
+  const portfolioContent = (
     <div className="space-y-10">
+      {/* Enhanced Feature Notice - Very Visible */}
+      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 rounded-lg border-4 border-yellow-400">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold mb-2">🚀 NEW: Enhanced CV Upload Feature Available!</h2>
+          <p className="text-blue-100 mb-3">AI-powered portfolio generation from CV upload is now live!</p>
+          <div className="bg-white/20 rounded-lg p-3">
+            <p className="text-sm">⬇️ Scroll down after this form to see the Enhanced Upload Feature ⬇️</p>
+          </div>
+        </div>
+      </div>
+      
       <ClientSettingsTrigger />
       <section>
         {hero?.eyebrow ? (
@@ -225,6 +237,12 @@ export default async function InstaFolioPage() {
         </section>
       ) : null}
     </div>
+  );
+
+  return (
+    <InstafolioRouter>
+      {portfolioContent}
+    </InstafolioRouter>
   );
 }
 // end

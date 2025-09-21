@@ -64,10 +64,28 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
               >
                 Onboarding
               </a>
-              <div className="px-3 py-2.5">
-                <button className="w-full px-3 py-1.5 text-sm bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/30 rounded-md text-cyan-400 hover:bg-gradient-to-r hover:from-cyan-500/30 hover:to-purple-500/30 transition-all duration-200">
-                  Get Started
-                </button>
+              <a
+                href="/spectrumx"
+                onClick={onClose}
+                className="px-3 py-2 text-sm text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/10 rounded-md transition-all duration-200"
+              >
+                SpectrumX
+              </a>
+              <a
+                href="/spectrumv"
+                onClick={onClose}
+                className="px-3 py-2 text-sm text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/10 rounded-md transition-all duration-200"
+              >
+                SpectrumV
+              </a>
+              <div className="px-3 py-2.5 mt-4">
+                <a
+                  href="/instafolio/upload"
+                  onClick={onClose}
+                  className="block w-full px-3 py-2 text-sm text-center bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-semibold rounded-md hover:from-cyan-500 hover:to-purple-600 transition-all duration-200"
+                >
+                  Join Now
+                </a>
               </div>
             </nav>
           </motion.div>

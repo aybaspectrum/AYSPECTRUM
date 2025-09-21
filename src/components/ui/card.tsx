@@ -18,6 +18,10 @@ export function CardTitle({ className, children, ...rest }: React.HTMLAttributes
 	return <h3 className={cn("text-sm font-semibold text-white", className)} {...rest}>{children}</h3>;
 }
 
+export function CardDescription({ className, children }: { className?: string; children?: React.ReactNode }) {
+	return <p className={cn("text-sm text-gray-400", className)}>{children}</p>;
+}
+
 export function CardContent({ className, children }: { className?: string; children?: React.ReactNode }) {
 	return <div className={cn("px-5 pb-5", className)}>{children}</div>;
 }
