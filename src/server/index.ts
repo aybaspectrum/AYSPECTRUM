@@ -1,7 +1,6 @@
 import { j } from "./jstack"
 import { postRouter } from "./routers/post-router"
 import { nodeRouter } from "./routers/node-router"
-import { userRouter } from "./routers/user-router"
 import { insightRouter } from "./routers/insight-router"
 import { resourcesRouter } from "./routers/resources-router"
 import { pathRouter } from "./routers/path-router"
@@ -28,7 +27,6 @@ const api = j
 const appRouter = j.mergeRouters(api, {
   post: postRouter,
   node: nodeRouter,
-  user: userRouter,
   insight: insightRouter,
   resources: resourcesRouter,
   path: pathRouter,

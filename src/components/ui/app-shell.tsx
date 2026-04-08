@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "./mobile-nav";
 import { FloatingDock } from "./floating-dock";
-import { Home, Rocket, PenTool, LogIn, Compass, ShoppingBag } from "lucide-react";
+import { Home, Rocket, Compass, ShoppingBag } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 interface AppShellProps {
@@ -87,13 +87,6 @@ export const AppShell: React.FC<AppShellProps> = ({ children, className }) => {
               Home
             </motion.a>
             <motion.a
-              href="/instafolio"
-              whileHover={{ scale: 1.05 }}
-              className="text-[11px] text-gray-300 hover:text-cyan-400 transition-colors duration-200"
-            >
-              Instafolio
-            </motion.a>
-            <motion.a
               href="/onboarding"
               whileHover={{ scale: 1.05 }}
   className="text-[11px] text-gray-300 hover:text-cyan-400 transition-colors duration-200"
@@ -117,7 +110,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, className }) => {
             
             {/* Join Now Button */}
             <motion.a
-              href="/instafolio/upload"
+              href="/onboarding"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="ml-4 px-4 py-2 bg-gradient-to-r from-cyan-400 to-purple-500 text-white text-[11px] font-semibold rounded-full hover:from-cyan-500 hover:to-purple-600 transition-all duration-200 shadow-lg"
@@ -171,12 +164,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children, className }) => {
         className="bottom-20"
         items={[
   { title: "Home", href: "/", icon: <Home className="h-7 w-7" strokeWidth={2.5} /> },
-  { title: "Instafolio", href: "/instafolio", icon: <Compass className="h-7 w-7" strokeWidth={2.5} /> },
       { title: "Onboarding", href: "/onboarding", icon: <Rocket className="h-7 w-7" strokeWidth={2.5} /> },
-      { title: "Canvas", href: "/canvas", icon: <PenTool className="h-7 w-7" strokeWidth={2.5} /> },
   { title: "SpectrumX", href: "/spectrumx", icon: <Compass className="h-7 w-7" strokeWidth={2.5} /> },
   { title: "SpectrumV", href: "/spectrumv", icon: <ShoppingBag className="h-7 w-7" strokeWidth={2.5} /> },
-      { title: "Sign in", href: "/auth/signin", icon: <LogIn className="h-7 w-7" strokeWidth={2.5} /> },
         ]}
       />
 
@@ -191,22 +181,16 @@ export const AppShell: React.FC<AppShellProps> = ({ children, className }) => {
               <span className="text-white font-semibold">AY Spectrum</span>
               {/* Mobile-only quick link */}
               <span className="sm:hidden h-1 w-1 rounded-full bg-gray-600 inline-block" />
-              <a href="/portfolio" className="sm:hidden text-gray-400 hover:text-cyan-400 transition-colors">Ahmad Yousuf</a>
-              <span className="sm:hidden h-1 w-1 rounded-full bg-gray-600 inline-block" />
               <a href="/qazi-wahid" className="sm:hidden text-gray-400 hover:text-cyan-400 transition-colors">Qazi Wahid</a>
               <span className="sm:hidden h-1 w-1 rounded-full bg-gray-600 inline-block" />
               <a href="/ay" className="sm:hidden text-gray-400 hover:text-cyan-400 transition-colors">AY</a>
               <span className="sm:hidden h-1 w-1 rounded-full bg-gray-600 inline-block" />
-              {/* Removed Custom Portfolio & Admin mobile links */}
             </div>
             <div className="hidden items-center gap-3 text-[11px] text-gray-400 sm:flex">
-              <a href="/portfolio" className="hover:text-cyan-400 transition-colors">Ahmad Yousuf</a>
-              <span className="h-1 w-1 rounded-full bg-gray-600 inline-block" />
               <a href="/qazi-wahid" className="hover:text-cyan-400 transition-colors">Qazi Wahid</a>
               <span className="h-1 w-1 rounded-full bg-gray-600 inline-block" />
               <a href="/ay" className="hover:text-cyan-400 transition-colors">AY</a>
               <span className="h-1 w-1 rounded-full bg-gray-600 inline-block" />
-              {/* Removed Custom Portfolio & Admin desktop links */}
               <span>© {new Date().getFullYear()}</span>
               <span className="h-1 w-1 rounded-full bg-gray-600 inline-block" />
               <span>All rights reserved</span>
