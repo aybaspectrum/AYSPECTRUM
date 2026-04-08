@@ -16,8 +16,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
           {/* Overlay */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={onClose}
             className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
           />
@@ -51,13 +50,6 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
                 Home
               </a>
               <a
-                href="/instafolio"
-                onClick={onClose}
-                className="px-3 py-2 text-sm text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/10 rounded-md transition-all duration-200"
-              >
-                Instafolio
-              </a>
-              <a
                 href="/onboarding"
                 onClick={onClose}
                 className="px-3 py-2 text-sm text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/10 rounded-md transition-all duration-200"
@@ -80,7 +72,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
               </a>
               <div className="px-3 py-2.5 mt-4">
                 <a
-                  href="/instafolio/upload"
+                  href="/onboarding"
                   onClick={onClose}
                   className="block w-full px-3 py-2 text-sm text-center bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-semibold rounded-md hover:from-cyan-500 hover:to-purple-600 transition-all duration-200"
                 >

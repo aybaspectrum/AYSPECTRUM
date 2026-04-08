@@ -23,10 +23,8 @@ export function SidebarUser({
   const items = [
     { href: "/", label: "Home", icon: <Home className="h-4 w-4" /> },
     { href: "/onboarding", label: "Onboarding", icon: <Rocket className="h-4 w-4" /> },
-    { href: "/canvas", label: "Canvas", icon: <PenTool className="h-4 w-4" /> },
-  { href: "/spectrumx", label: "SpectrumX", icon: <Compass className="h-4 w-4" /> },
-  { href: "/spectrumv", label: "SpectrumV", icon: <ShoppingBag className="h-4 w-4" /> },
-    { href: "/auth/signin", label: "Account", icon: <User className="h-4 w-4" /> },
+    { href: "/spectrumx", label: "SpectrumX", icon: <Compass className="h-4 w-4" /> },
+    { href: "/spectrumv", label: "SpectrumV", icon: <ShoppingBag className="h-4 w-4" /> },
   ];
 
   const [hovered, setHovered] = React.useState(false);
